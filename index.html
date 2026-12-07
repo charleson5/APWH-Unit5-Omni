@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APWH Unit 5: Age of Revolutions (c. 1750–1900) Study Platform</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME SYSTEM (Scholarly Archive Light & Deep Slate Dark)
+       ========================================================================== */
+    :root {
+      --bg-app: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #efece4;
+      --bg-sidebar: #162136;
+      --text-sidebar: #e2e8f0;
+      --text-sidebar-muted: #94a3b8;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #dcd6c8;
+      --accent-gold: #c5912c;
+      --accent-gold-bg: rgba(197, 145, 44, 0.12);
+      --accent-crimson: #9b2226;
+      --accent-crimson-bg: rgba(155, 34, 38, 0.1);
+      --accent-royal: #1d4ed8;
+      --accent-royal-bg: rgba(29, 78, 216, 0.1);
+      --accent-emerald: #15803d;
+      --accent-emerald-bg: rgba(21, 128, 61, 0.12);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    body.dark-mode {
+      --bg-app: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-alt: #273549;
+      --bg-sidebar: #090e1a;
+      --text-sidebar: #f1f5f9;
+      --text-sidebar-muted: #94a3b8;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-gold: #eab308;
+      --accent-gold-bg: rgba(234, 179, 8, 0.14);
+      --accent-crimson: #f87171;
+      --accent-crimson-bg: rgba(248, 113, 113, 0.14);
+      --accent-royal: #60a5fa;
+      --accent-royal-bg: rgba(96, 165, 250, 0.14);
+      --accent-emerald: #4ade80;
+      --accent-emerald-bg: rgba(74, 222, 128, 0.14);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       SIDEBAR NAVIGATION
+       ========================================================================== */
+    .sidebar {
+      width: 290px;
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 1.4rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .sidebar-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .sidebar-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-sidebar-muted);
+      margin-top: 0.2rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0.75rem;
+    }
+
+    .nav-section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-sidebar-muted);
+      padding: 0.5rem 0.75rem;
+      font-weight: 700;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-sidebar);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.25rem;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn.active {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 #fbbf24;
+    }
+
+    .nav-code {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fbbf24;
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: var(--text-sidebar-muted);
+    }
+
+    .progress-bar-wrap {
+      background: rgba(255, 255, 255, 0.12);
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT AREA & TOP CONTROL BAR
+       ========================================================================== */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 290px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .mode-tabs {
+      display: flex;
+      background: var(--bg-surface-alt);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      gap: 0.25rem;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--accent-royal);
+      color: #ffffff;
+      border-color: var(--accent-royal);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent-royal);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #ffffff;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-gold.active-recall-on {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+    }
+
+    .content-container {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 4rem;
+    }
+
+    /* ==========================================================================
+       HERO BANNER & MODULE HEADER
+       ========================================================================== */
+    .module-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold), var(--accent-royal));
+    }
+
+    .module-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-gold {
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+    }
+
+    .pill-royal {
+      background: var(--accent-royal-bg);
+      color: var(--accent-royal);
+    }
+
+    .pill-crimson {
+      background: var(--accent-crimson-bg);
+      color: var(--accent-crimson);
+    }
+
+    .pill-emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+    }
+
+    .module-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .module-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    /* ==========================================================================
+       ACTIVE RECALL CLOZE SPANS
+       ========================================================================== */
+    .cloze {
+      font-weight: 700;
+      color: var(--accent-royal);
+      background: var(--accent-royal-bg);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .cloze {
+      background: var(--text-primary);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 0 0 1px var(--border-color);
+    }
+
+    body.recall-mode .cloze.revealed {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       STUDY GUIDE CARDS, GRIDS, CALLOUTS & TABLES
+       ========================================================================== */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-full {
+      margin-bottom: 1.35rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .notes-list li {
+      position: relative;
+      padding-left: 1.2rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .notes-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .notes-list strong {
+      color: var(--text-primary);
+    }
+
+    .sub-list {
+      list-style: none;
+      margin-top: 0.35rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .sub-list li {
+      padding-left: 0.75rem;
+      font-size: 0.89rem;
+    }
+
+    .sub-list li::before {
+      content: "›";
+      color: var(--accent-royal);
+    }
+
+    /* APWH Historical Thinking Skill Callout */
+    .hts-box {
+      background: var(--accent-gold-bg);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .hts-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .hts-text {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Visual Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+      border-left: 3px solid var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 0.75rem 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-surface-alt);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.22rem;
+      top: 1.05rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      border: 3px solid var(--bg-surface);
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      margin: 0.1rem 0 0.25rem;
+    }
+
+    .timeline-body {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Social Pyramid / Bar Breakdown */
+    .pyramid-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.65rem;
+    }
+
+    .pyramid-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-fill-pop {
+      background: var(--accent-royal);
+      height: 100%;
+    }
+
+    .bar-fill-land {
+      background: var(--accent-gold);
+      height: 100%;
+    }
+
+    /* ==========================================================================
+       FLASHCARD DECK COMPONENT
+       ========================================================================== */
+    .flashcard-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-top: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard-stage {
+      perspective: 1100px;
+      margin: 1.15rem auto;
+      max-width: 640px;
+      height: 240px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-stage.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flashcard-front {
+      background: var(--bg-surface-alt);
+    }
+
+    .flashcard-back {
+      background: var(--bg-surface);
+      border-color: var(--accent-gold);
+      transform: rotateY(180deg);
+    }
+
+    .fc-label {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.95rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .fc-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .flashcard-back .fc-text {
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ==========================================================================
+       PRACTICE QUIZ ENGINE
+       ========================================================================== */
+    .quiz-controls-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .quiz-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    select.topic-select {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stimulus-box {
+      background: var(--bg-surface-alt);
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.2rem;
+      font-family: var(--font-serif);
+    }
+
+    .stimulus-quote {
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      margin-bottom: 0.55rem;
+    }
+
+    .stimulus-source {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .question-stem {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.1rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.05rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-royal);
+      background: var(--accent-royal-bg);
+    }
+
+    .option-btn.correct {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--accent-crimson);
+      background: var(--accent-crimson-bg);
+    }
+
+    .option-letter {
+      font-weight: 800;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-surface-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      margin-top: 1.2rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       INTERACTIVE LABS (IDEOLOGY MIXER & CHRONOLOGY SORTER)
+       ========================================================================== */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .ideo-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin: 0.85rem 0;
+    }
+
+    .ideo-select-btn {
+      padding: 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ideo-select-btn.selected {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+    }
+
+    .chrono-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.55rem;
+    }
+
+    .chrono-actions {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .mini-icon-btn {
+      padding: 0.3rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE ADJUSTMENTS
+       ========================================================================== */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 90;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- ======================================================================
+         SIDEBAR: APWH UNIT 5 CURRICULUM NAVIGATION
+         ====================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="brand-badge">AP World History • CED Unit 5</span>
+        <h1 class="sidebar-title">Age of Revolutions</h1>
+        <p class="sidebar-subtitle">c. 1750 – 1900 • Class Notes Edition</p>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-section-label">Curriculum Modules</div>
+        <button class="nav-btn active" data-topic="5.1" onclick="selectTopic('5.1')">
+          <span class="nav-code">5.1</span>
+          <span>The Enlightenment &amp; Political Ideologies</span>
+        </button>
+        <button class="nav-btn" data-topic="5.2" onclick="selectTopic('5.2')">
+          <span class="nav-code">5.2</span>
+          <span>Nationalism &amp; The American Revolution</span>
+        </button>
+        <button class="nav-btn" data-topic="5.3" onclick="selectTopic('5.3')">
+          <span class="nav-code">5.3</span>
+          <span>The French Revolution: Causes &amp; Terror</span>
+        </button>
+        <button class="nav-btn" data-topic="5.4" onclick="selectTopic('5.4')">
+          <span class="nav-code">5.4</span>
+          <span>Napoleon &amp; The Congress of Vienna</span>
+        </button>
+        <button class="nav-btn" data-topic="5.5" onclick="selectTopic('5.5')">
+          <span class="nav-code">5.5</span>
+          <span>The Haitian Revolution</span>
+        </button>
+        <button class="nav-btn" data-topic="5.6" onclick="selectTopic('5.6')">
+          <span class="nav-code">5.6</span>
+          <span>Latin American Revolutions</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top: 0.75rem;">Quick Jump Tools</div>
+        <button class="nav-btn" onclick="switchMode('quiz', 'ALL')">
+          <span class="nav-code">36 Qs</span>
+          <span>Full Unit 5 APWH Mock Exam</span>
+        </button>
+        <button class="nav-btn" onclick="switchMode('labs')">
+          <span class="nav-code">LAB</span>
+          <span>Ideology Mixer &amp; Timeline Builder</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Flashcards Mastered</span>
+          <strong id="masteryCountText">0 / 24</strong>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="masteryBarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN VIEWPORT
+         ====================================================================== -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Open Navigation">☰</button>
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" id="tab-study" onclick="switchMode('study')">📖 Crash Course</button>
+            <button class="mode-tab" id="tab-quiz" onclick="switchMode('quiz')">✍️ Practice Quiz</button>
+            <button class="mode-tab" id="tab-labs" onclick="switchMode('labs')">🧪 Interactive Labs</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-gold" id="activeRecallBtn" onclick="toggleActiveRecall()" title="Hide highlighted terms to test memory">
+            👁️ Active Recall: OFF
+          </button>
+          <button class="btn" id="darkModeBtn" onclick="toggleDarkMode()">
+            🌙 Dark Mode
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container" id="mainContent">
+        <!-- Dynamically rendered content -->
+      </main>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       COMPLETE CURRICULUM & CLASS NOTES DATASET (STRICTLY ALIGNED WITH NOTES)
+       ========================================================================== */
+    const CURRICULUM = {
+      "5.1": {
+        code: "Topic 5.1",
+        dates: "Notes: Mon 11/16 & Tue 11/17",
+        title: "The Enlightenment & Political Ideologies",
+        desc: "How Renaissance humanism, the Reformation, Absolutism, and Exploration sparked the Age of Reason—and gave birth to Conservatism, Liberalism, and Nationalism.",
+        htsSkill: "APWH Skill: Causation & Comparison — Explain the intellectual and ideological contexts in which revolutions swept the Atlantic world from 1750 to 1900.",
+        html: `
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Core Beliefs of the Philosophes</h2>
+                <span class="pill pill-gold">Enlightenment</span>
+              </div>
+              <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+                The intellectuals of the Enlightenment were called <span class="cloze">philosophes</span> and shared four core beliefs:
+              </p>
+              <ul class="notes-list">
+                <li><strong>Logic &amp; Reason:</strong> New truths could be discovered by using <span class="cloze">logic and reason</span> rather than blind tradition.</li>
+                <li><strong>Natural Laws:</strong> Everything could be explained by observing universal truths known as <span class="cloze">natural laws</span>.</li>
+                <li><strong>Belief in Progress:</strong> The world can be improved and human life should be enjoyed.</li>
+                <li><strong>Natural Rights:</strong> People are born with <span class="cloze">natural rights</span>—personal freedoms that protect liberty.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Why Did the Enlightenment Begin?</h2>
+                <span class="pill pill-royal">4 Historical Roots</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>The Renaissance:</strong> People began to question medieval ideas, emphasize individual potential (<span class="cloze">humanism</span>), and encourage education.</li>
+                <li><strong>Protestant Reformation:</strong> People questioned Catholic Church teachings, freely explored new ideas, and began to tolerate other religions.</li>
+                <li><strong>Age of Absolute Monarchs:</strong> Powerful kings spent lavishly, fought expensive wars, and ruled without regard to their nation's people—provoking backlash.</li>
+                <li><strong>Age of Exploration:</strong> Discovery of new lands and global trade routes led Europeans to search for other "new" intellectual truths.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">18th–19th Century Ideologies Comparison Matrix</h2>
+              <span class="pill pill-crimson">Ideological Clashes</span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ideology</th>
+                    <th>Government &amp; Economics</th>
+                    <th>Key Examples &amp; Thinkers</th>
+                    <th>Compatibility (How They Mix)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Conservatism</strong></td>
+                    <td>
+                      • Traditional government: <span class="cloze">Monarchy</span><br>
+                      • <span class="cloze">Mercantilist</span> economics (colonies &amp; high government involvement)
+                    </td>
+                    <td>Peter the Great (Russia), Louis XIV (France), Klemens von Metternich</td>
+                    <td>
+                      • <strong>Does NOT mix</strong> with Liberalism or Feminism<br>
+                      • <strong>Could mix</strong> with Nationalism
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Liberalism</strong></td>
+                    <td>
+                      • Freedom of speech, religion, press; natural rights (<span class="cloze">life, liberty, property</span>)<br>
+                      • 3 branches of government &amp; <span class="cloze">popular sovereignty</span><br>
+                      • <span class="cloze">Laissez-faire</span> economics (government not involved)
+                    </td>
+                    <td>Enlightenment thinkers (Locke, Montesquieu, Voltaire, Rousseau)</td>
+                    <td>
+                      • <strong>Can mix</strong> with Nationalism and Feminism<br>
+                      • <strong>Does NOT mix</strong> with Conservatism
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nationalism</strong></td>
+                    <td>
+                      • Unifies a group of people based on common <span class="cloze">culture, language, religion, and geography</span><br>
+                      • Can help break away from multi-ethnic empires
+                    </td>
+                    <td>Toussaint Louverture, Simón Bolívar</td>
+                    <td>
+                      • <strong>Can mix well</strong> with Liberalism and Feminism<br>
+                      • <strong>Can mix well</strong> with Conservatism
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        flashcards: [
+          { id: "5.1-1", q: "Who were the 'philosophes' and what were their 4 shared beliefs?", a: "Enlightenment intellectuals who believed in: (1) Logic & reason, (2) Universal natural laws, (3) Belief in progress, and (4) Natural rights." },
+          { id: "5.1-2", q: "What 4 historical eras sparked the Enlightenment?", a: "1. Renaissance (humanism/education), 2. Protestant Reformation (questioning church), 3. Age of Absolute Monarchs (lavish spending/wars), 4. Age of Exploration (searching for new truths)." },
+          { id: "5.1-3", q: "Define Conservatism in the 1750–1900 era (gov't, economics, examples).", a: "Supports traditional monarchy and mercantilist economics (colonies + heavy state involvement). Examples: Louis XIV and Peter the Great. Does NOT mix with liberalism or feminism." },
+          { id: "5.1-4", q: "Define Liberalism in the 1750–1900 era (gov't, economics, compatibility).", a: "Supports natural rights (life, liberty, property), 3 branches, popular sovereignty, and laissez-faire economics (no gov't interference). Mixes with nationalism & feminism; rejects conservatism." }
+        ]
+      },
+
+      "5.2": {
+        code: "Topic 5.2",
+        dates: "Notes: Tue 11/17",
+        title: "Nationalism & The American Revolution",
+        desc: "Enlightenment thinkers inspire colonial resistance after the French and Indian War triggers massive British debt and taxation without representation.",
+        htsSkill: "APWH Skill: Contextualization & Causation — Analyze how imperial warfare (French & Indian War) and Enlightenment philosophy combined to spark the American Revolution.",
+        html: `
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Thinkers That Inspired Americans</h2>
+                <span class="pill pill-royal">Enlightenment Blueprint</span>
+              </div>
+              <ul class="notes-list">
+                <li>
+                  <strong>John Locke:</strong> Championed <span class="cloze">Natural Rights</span> (life, liberty, property—adapted by Jefferson as "pursuit of happiness"). Argued the <span class="cloze">government can be overthrown</span> if it violates natural rights.
+                </li>
+                <li>
+                  <strong>Montesquieu:</strong> Advocated <span class="cloze">Separation of Powers</span>—dividing government into <span class="cloze">3 branches</span> so no single ruler becomes tyrannical.
+                </li>
+                <li>
+                  <strong>Voltaire &amp; Rousseau:</strong> Championed individual freedoms, especially <span class="cloze">freedom of speech and religion</span>, alongside the social contract/popular sovereignty.
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">The French and Indian War</h2>
+                <span class="pill pill-crimson">Turning Point</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>Belligerents:</strong> The British and her colonies <em>vs.</em> the French, her colonies, and Native Americans.</li>
+                <li><strong>Economic Consequence:</strong> Very expensive war that left Britain with <span class="cloze">HUGE DEBT</span>.</li>
+                <li><strong>Territorial Consequence:</strong> Gave Britain more land in North America, but Britain tried to prevent colonists from moving onto new lands and stationed more soldiers for protection.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">Taxes, Colonial Anger &amp; The Declaration of Independence</h2>
+              <span class="pill pill-gold">1763 – 1776</span>
+            </div>
+            <ul class="notes-list">
+              <li><strong>Paying Off War Debt:</strong> Because Britain had huge debt from the French and Indian War, Parliament forced the colonies to pay the debt through direct taxes on everyday goods: <span class="cloze">Tea, Paper, and Stamps</span>.</li>
+              <li><strong>Colonial Grievance:</strong> Colonists were furious because they had zero voice or vote in the passage of taxes in the British Parliament—summarized by the rallying cry: <span class="cloze">"No Taxation without Representation."</span></li>
+              <li><strong>Declaration of Independence:</strong> Primary revolutionary document applying John Locke's natural rights and social contract theory to justify breaking away from the British Empire.</li>
+            </ul>
+          </div>
+        `,
+        flashcards: [
+          { id: "5.2-1", q: "How did John Locke directly inspire the American Declaration of Independence?", a: "Locke argued all people have Natural Rights (life, liberty, property) and that citizens have the right to overthrow a government that violates those rights." },
+          { id: "5.2-2", q: "What political ideas did Montesquieu, Voltaire, and Rousseau contribute?", a: "Montesquieu: Separation of powers into 3 branches. Voltaire & Rousseau: Individual freedoms of speech and religion + popular sovereignty." },
+          { id: "5.2-3", q: "How did the French and Indian War lead to the American Revolution?", a: "Britain defeated France and gained land, but incurred HUGE war debt. Britain taxed colonists (tea, paper, stamps) without parliamentary representation to pay it off." },
+          { id: "5.2-4", q: "What did the slogan 'No Taxation without Representation' mean?", a: "American colonists objected to British taxes on tea, paper, and stamps because colonists had no elected representatives or say in the British government." }
+        ]
+      },
+
+      "5.3": {
+        code: "Topic 5.3",
+        dates: "Notes: Wed 11/18 & Thu 11/19",
+        title: "The French Revolution: Causes, Course & Effects",
+        desc: "How decades of Bourbon overspending, Enlightenment ideals, grain shortages, and the rigid Three Estates system exploded into the radical French Revolution.",
+        htsSkill: "APWH Skill: Continuity & Change Over Time (CCOT) — Trace how the French Revolution shifted from moderate constitutional reform (1789) to the radical Reign of Terror (1793–1794).",
+        html: `
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">The Four Causes of the French Revolution</h2>
+              <span class="pill pill-crimson">Structural &amp; Immediate Causes</span>
+            </div>
+            <div class="study-grid" style="margin-bottom:0;">
+              <div>
+                <h3 style="font-size:1rem; color:var(--accent-royal); margin-bottom:0.4rem;">Cause 1: Poor Absolute Leadership</h3>
+                <ul class="notes-list">
+                  <li><strong>Louis XIV ("Sun King"):</strong> Ruled <span class="cloze">72 years</span>; claimed "Divine Right"; huge spending problem—built <span class="cloze">Palace of Versailles</span> and fought many wars (height: 5'4").</li>
+                  <li><strong>Louis XV ("Louis the Beloved"):</strong> Ruled <span class="cloze">64 years</span>; claimed "Divine Right"; huge debt from fighting the French &amp; Indian War and expanding Versailles.</li>
+                  <li><strong>Louis XVI (Louis Capet):</strong> Ruled <span class="cloze">18 years</span>; claimed "Divine Right"; continued partying at Versailles and funding foreign wars despite bankruptcy.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size:1rem; color:var(--accent-royal); margin-bottom:0.4rem;">Causes 2 &amp; 3: Enlightenment &amp; Financial Crisis</h3>
+                <ul class="notes-list">
+                  <li><strong>Cause 2 — The Enlightenment:</strong> Philosophes' ideas of natural rights, equality, and popular sovereignty challenged Divine Right monarchy.</li>
+                  <li><strong>Cause 3 — Financial Crisis:</strong> By the late 18th century, France spent far more than it collected in taxes.</li>
+                  <li><strong>Unfair Tax Burden:</strong> The crown taxed the <span class="cloze">peasants</span> while exempting the Clergy and Nobility.</li>
+                  <li><strong>Famine:</strong> Bad harvests of wheat and grain caused soaring <span class="cloze">bread prices</span> and starvation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">Cause 4: Social Unrest &amp; The Three Estates</h2>
+              <span class="pill pill-gold">98% vs. 2%</span>
+            </div>
+            <div class="pyramid-row">
+              <div class="pyramid-top">
+                <strong>First Estate: Officials of the Catholic Church (Clergy)</strong>
+                <span class="pill pill-royal">0.4% of Population • Owned 10–15% of Land</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-land" style="width:15%" title="15% Land"></div>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Paid virtually no direct taxes despite vast wealth and church landholdings.</p>
+            </div>
+
+            <div class="pyramid-row">
+              <div class="pyramid-top">
+                <strong>Second Estate: Nobility (High Gov't Officials &amp; Military)</strong>
+                <span class="pill pill-gold">1.6% of Population • Owned 30% of Land</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-land" style="width:30%" title="30% Land"></div>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Held top government/military posts and enjoyed feudal privileges and tax exemptions.</p>
+            </div>
+
+            <div class="pyramid-row" style="margin-bottom:0;">
+              <div class="pyramid-top">
+                <strong>Third Estate: EVERYONE ELSE (Peasants, Urban Workers, Bourgeoisie)</strong>
+                <span class="pill pill-crimson">98% of Population • Owned 50% of Land</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-pop" style="width:98%" title="98% Population"></div>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Paid almost all of France's taxes while having zero political power in the Estates-General.</p>
+            </div>
+          </div>
+
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Key Timeline (1789–1794)</h2>
+                <span class="pill pill-crimson">Sequence of Events</span>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">June 1789</div>
+                  <div class="timeline-title">Tennis Court Oath &amp; National Assembly</div>
+                  <div class="timeline-body">Third Estate breaks away, forms the <span class="cloze">National Assembly</span>, and vows to write a constitution.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">July 14, 1789</div>
+                  <div class="timeline-title">Storming of the Bastille</div>
+                  <div class="timeline-body">Parisians storm the royal fortress/prison for gunpowder—symbolic start of the revolution.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">August 1789</div>
+                  <div class="timeline-title">Declaration of the Rights of Man and of the Citizen</div>
+                  <div class="timeline-body">Enlightenment document proclaiming natural rights, legal equality, and freedom of speech.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">October 1789</div>
+                  <div class="timeline-title">Women's March on Versailles</div>
+                  <div class="timeline-body">Angry over bread prices, Parisian women march to Versailles and force the royal family to Paris.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">June 1791</div>
+                  <div class="timeline-title">Royal Flight to Varennes</div>
+                  <div class="timeline-body">Louis XVI tries to flee France in disguise, destroying trust in constitutional monarchy.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">January 1793</div>
+                  <div class="timeline-title">Execution of Louis XVI</div>
+                  <div class="timeline-body">King Louis XVI is tried for treason and executed via guillotine.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">Sept 1793 – July 1794</div>
+                  <div class="timeline-title">The Reign of Terror</div>
+                  <div class="timeline-body">Radical phase in which <span class="cloze">500,000 people were arrested</span> and thousands executed as enemies of the revolution.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Effects of the French Revolution</h2>
+                <span class="pill pill-emerald">Global Impact</span>
+              </div>
+              <ul class="notes-list">
+                <li>
+                  <strong>Effect 1 — Spread of Ideas:</strong>
+                  <ul class="sub-list">
+                    <li><em>Enlightenment Ideas:</em> Spread <span class="cloze">natural rights</span>, freedom of speech, and revolutionary ideals across Europe.</li>
+                    <li><em>Nationalism:</em> Sparked intense pride in one's country and later led to the creation of new unified nation-states in Europe.</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Effect 2 — Inspiration for Future Revolutions:</strong>
+                  <ul class="sub-list">
+                    <li>Directly inspired the <span class="cloze">Haitian Revolution</span> (1791–1804).</li>
+                    <li>Directly inspired the <span class="cloze">Latin American Revolutions</span> (1810–1824).</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        `,
+        flashcards: [
+          { id: "5.3-1", q: "List the 4 major causes of the French Revolution.", a: "1. Poor Leadership (Louis XIV, XV, XVI), 2. The Enlightenment, 3. Financial Crisis (debt + unfair taxes + grain/bread shortages), 4. Social Unrest (Three Estates inequality)." },
+          { id: "5.3-2", q: "Break down the population and land ownership of the Three Estates.", a: "1st Estate (Clergy): 0.4% pop, 10-15% land. 2nd Estate (Nobility): 1.6% pop, 30% land. 3rd Estate (Everyone else): 98% pop, 50% land." },
+          { id: "5.3-3", q: "Put these 1789 events in order: Bastille, Declaration of Rights of Man, Tennis Court Oath, Women's March.", a: "1. June 1789: Tennis Court Oath, 2. July 14, 1789: Storming the Bastille, 3. Aug 1789: Declaration of Rights of Man, 4. Oct 1789: Women's March on Versailles." },
+          { id: "5.3-4", q: "What happened during the Reign of Terror (Sept 1793 – July 1794)?", a: "Following Louis XVI's execution (Jan 1793), radical revolutionaries arrested 500,000 people and executed perceived enemies of the revolution." }
+        ]
+      },
+
+      "5.4": {
+        code: "Topic 5.4",
+        dates: "Notes: Mon 11/30 & Tue 12/1",
+        title: "Napoleon Bonaparte & The Congress of Vienna",
+        desc: "From revolutionary general to Emperor of France: Napoleon's legal reforms, continental blunders, exile, Waterloo, and Europe's conservative restoration.",
+        htsSkill: "APWH Skill: Continuity & Change Over Time (CCOT) — Evaluate how Napoleon both preserved Enlightenment legal reforms and restored authoritarian empire, provoking a conservative backlash at Vienna.",
+        html: `
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Napoleon's Rise to Power</h2>
+                <span class="pill pill-royal">1799 Coup d'État</span>
+              </div>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.6rem;">
+                <em>Note:</em> From Revolution to Empire/Emperor (ironic!). Also, Napoleon was <strong>NOT short</strong>—he was average height for his era.
+              </p>
+              <ul class="notes-list">
+                <li><strong>Popular Military Commander:</strong> Protected the revolutionary government from royalist rebels and won major victories in <span class="cloze">Austria and Italy</span>.</li>
+                <li><strong>Master of Propaganda:</strong> Utilized newspaper articles, art, and theatre to project his heroic image and promote revolutionary ideals.</li>
+                <li><strong>Coup d'État (1799):</strong> Seized political power by overthrowing <span class="cloze">the Directory</span>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Successes &amp; The Napoleonic Code</h2>
+                <span class="pill pill-emerald">Reforms &amp; Empire</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>Napoleonic Code:</strong> Uniform set of laws that eliminated many feudal injustices and guaranteed <span class="cloze">freedom of religion</span>.</li>
+                <li><strong>Gender &amp; Slavery Contradictions:</strong> Established <span class="cloze">equality for all men</span>, but <span class="cloze">deprived women</span> of any individual rights and <span class="cloze">reintroduced colonial slavery</span> (which had been abolished during the revolution).</li>
+                <li><strong>Universal Education:</strong> Created state-run public schools (lycées).</li>
+                <li><strong>French Empire:</strong> Built the largest European empire since the Romans (direct control in France, Belgium, Netherlands, Italy, etc.; indirect influence over former Latin America).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Napoleon's Four Costly Failures</h2>
+                <span class="pill pill-crimson">Overextension</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>1. Continental System:</strong> Attempted economic blockade of Britain to prevent British trade with mainland Europe (backfired on European economies).</li>
+                <li><strong>2. War in Spain &amp; Portugal (Peninsular War):</strong> Invaded Iberia to enforce the Continental System, sparking fierce guerrilla resistance and triggering Latin American independence movements.</li>
+                <li><strong>3. Loss of Territory (Louisiana Purchase):</strong> Needed money for European wars, so he sold Louisiana to the US (<span class="cloze">828,000 sq. mi.</span> across 15 future states) and canceled debt owed to the US.</li>
+                <li><strong>4. Invasion of Russia:</strong> Invaded to enforce the Continental System; Russians used <span class="cloze">scorched-earth tactics</span> (burning crops/villages), forcing Napoleon into a disastrous winter retreat.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Exile, Hundred Days &amp; Waterloo</h2>
+                <span class="pill pill-gold">1814 – 1815</span>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">May 1814</div>
+                  <div class="timeline-title">First Exile to Elba</div>
+                  <div class="timeline-body">Following his defeat in Russia and coalition invasion, Napoleon is exiled to the Mediterranean island of <span class="cloze">Elba</span>.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">February 1815</div>
+                  <div class="timeline-title">Return &amp; The "Hundred Days"</div>
+                  <div class="timeline-body">Napoleon escapes Elba, returns to France, and rules again for the <span class="cloze">"Hundred Days."</span></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">June 1815</div>
+                  <div class="timeline-title">Defeat at the Battle of Waterloo</div>
+                  <div class="timeline-body">Final defeat at <span class="cloze">Waterloo</span> by British, Russian, Austrian, and Prussian forces; permanently exiled to St. Helena.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">The Congress of Vienna (Post-Napoleon Europe)</h2>
+              <span class="pill pill-royal">Conservative Restoration</span>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+              Hosted by Austrian Prince <span class="cloze">Klemens von Metternich</span>—a strict <strong>Conservative</strong> who <strong>OPPOSED the Enlightenment</strong>. The <strong>5 Great Powers</strong> (England: Lord Castlereagh; Prussia: King William III; Russia: Tsar Alexander I; France: Charles de Talleyrand; Austria: Metternich) made <strong>3 major decisions</strong>:
+            </p>
+            <ul class="notes-list">
+              <li><strong>Decision 1 — Redrew the Map of France:</strong> Stripped away all territory conquered under Napoleon.</li>
+              <li><strong>Decision 2 — Balance of Power (Buffer States):</strong> Made weaker countries around France stronger (such as the <span class="cloze">Swiss and Dutch Kingdoms</span>) to contain France and prevent future French aggression.</li>
+              <li><strong>Decision 3 — Reestablished Royal Monarchies (Legitimacy):</strong> Believing kings were more stable than democracies, they restored strong monarchs in France (<span class="cloze">Louis XVIII</span>), Spain, Portugal, and Italian and German states.</li>
+            </ul>
+          </div>
+        `,
+        flashcards: [
+          { id: "5.4-1", q: "What were the key features and contradictions of the Napoleonic Code?", a: "Uniform laws eliminating feudal injustices, religious freedom, and equality for all MEN—but it deprived women of individual rights and reintroduced colonial slavery." },
+          { id: "5.4-2", q: "What were Napoleon's 4 major failures?", a: "1. Continental System (blockade of Britain), 2. War in Spain/Portugal, 3. Selling Louisiana (828k sq mi) to the US, 4. Invasion of Russia (defeated by scorched-earth tactics)." },
+          { id: "5.4-3", q: "Trace Napoleon's downfall from May 1814 to June 1815.", a: "May 1814: Exiled to Elba. Feb 1815: Escaped and ruled for the 'Hundred Days.' June 1815: Defeated at the Battle of Waterloo by Britain, Russia, Austria, and Prussia." },
+          { id: "5.4-4", q: "Who led the Congress of Vienna and what were its 3 major decisions?", a: "Led by Klemens von Metternich (Austria, conservative anti-Enlightenment). 3 Decisions: (1) Redrew France's borders, (2) Strengthened neighbors around France (Dutch/Swiss), (3) Restored royal monarchies (e.g., Louis XVIII)." }
+        ]
+      },
+
+      "5.5": {
+        code: "Topic 5.5",
+        dates: "Notes: Wed 12/2",
+        title: "The Haitian Revolution (1791–1804)",
+        desc: "The world's most successful slave revolt: how enslaved people in Saint-Domingue overthrew French colonialism and established the first Black republic.",
+        htsSkill: "APWH Skill: Causation & Comparison — Compare how Enlightenment ideals and the French Revolution radicalized racial and class hierarchies in Saint-Domingue.",
+        html: `
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">1. Economic Causes (Saint-Domingue)</h2>
+                <span class="pill pill-gold">Richest Colony</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>Brutal Plantation System:</strong> Over <span class="cloze">8,000 plantations</span> operated on forced slave labor.</li>
+                <li><strong>Global Cash Crop Dominance:</strong> Haiti produced <span class="cloze">40% of the world's sugar</span> and roughly <span class="cloze">60% of the world's coffee</span>.</li>
+                <li><strong>Demographic Imbalance:</strong> An estimated <span class="cloze">500,000 enslaved people</span> lived on the island, making up roughly <span class="cloze">90% of the population</span>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">2. Social &amp; 3. Political Causes</h2>
+                <span class="pill pill-crimson">4-Tier Caste System</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>Four Main Social Classes:</strong>
+                  <ul class="sub-list">
+                    <li><em>Grand Blancs (White Planters):</em> Wealthiest plantation/slave owners.</li>
+                    <li><em>Wealthy Free People of Color (Mulattoes):</em> Mixed-race children of French men &amp; enslaved women; some were wealthy plantation/slave owners themselves.</li>
+                    <li><em>Petit Blancs (White Working Class):</em> Artisans, laborers, shopkeepers.</li>
+                    <li><em>Enslaved People:</em> 90% of the population with zero rights.</li>
+                  </ul>
+                </li>
+                <li><strong>Political Causes:</strong> The French Revolution and passage of the <span class="cloze">Declaration of the Rights of Man</span> granted full citizenship to free people of color (only if they owned property, had enough money, and weren't children of slaves), sparking violent conflict between classes.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="study-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Haitian Revolution Timeline</h2>
+                <span class="pill pill-royal">1791 – 1804</span>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">August 1791</div>
+                  <div class="timeline-title">Massive Slave Revolt Begins</div>
+                  <div class="timeline-body">Led by <span class="cloze">Toussaint Louverture</span>, tens of thousands of enslaved Africans rise up against plantation owners.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">February 1794</div>
+                  <div class="timeline-title">French Abolition of Slavery</div>
+                  <div class="timeline-body">By freeing slaves across all French colonies (including Haiti), France gained Louverture's alliance to defeat invading Spanish and English forces.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">June 1802</div>
+                  <div class="timeline-title">Napoleon's Attempt to Reintroduce Slavery</div>
+                  <div class="timeline-body">Needing plantation revenue to rebuild the French Empire, Napoleon sent troops to <span class="cloze">reintroduce slavery</span>—enraging Haitians into a total war for independence.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">January 1804</div>
+                  <div class="timeline-title">Haitian Declaration of Independence</div>
+                  <div class="timeline-body">Complete rejection of France, European racism, and colonialism.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Three Major Effects of Haiti's Victory</h2>
+                <span class="pill pill-emerald">Hemispheric Shockwaves</span>
+              </div>
+              <ul class="notes-list">
+                <li><strong>1. New Independent Nation:</strong> Second free, independent country in the New World (after the US), the <span class="cloze">first modern nation governed by people of African descent</span>, and the most successful slave revolt in history.</li>
+                <li><strong>2. Inspiration &amp; Aid:</strong> Served as a beacon of hope to enslaved people worldwide and provided direct military/financial aid to Latin American leaders like <span class="cloze">Simón Bolívar</span>.</li>
+                <li><strong>3. Ostracism &amp; Fear:</strong> Kept at arm's length (diplomatically and economically isolated) by European powers and the US, who feared a "second Haiti." The US passed <span class="cloze">tougher, harsher slave laws</span>, and many Latin American creole elites displayed hypocrisy despite receiving Haitian aid.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        flashcards: [
+          { id: "5.5-1", q: "Describe the economic statistics of Saint-Domingue before 1791.", a: "8,000 plantations producing 40% of the world's sugar and 60% of the world's coffee, worked by ~500,000 enslaved people (90% of the island's population)." },
+          { id: "5.5-2", q: "List the 4 social classes of colonial Haiti.", a: "1. Grand Blancs (wealthy white planters), 2. Wealthy Free People of Color / Mulattoes, 3. Petit Blancs (working-class whites), 4. Enslaved Africans (90% of pop)." },
+          { id: "5.5-3", q: "Why did France abolish slavery in Feb 1794, and what did Napoleon do in June 1802?", a: "France freed slaves in 1794 so Haitians would help defeat Spain and Britain. In June 1802, Napoleon tried to reintroduce slavery for plantation profits, sparking final independence in Jan 1804." },
+          { id: "5.5-4", q: "What were the 3 major effects of the Haitian Revolution?", a: "1. First Black-governed modern republic & 2nd independent New World nation. 2. Inspired slaves & aided Simón Bolívar. 3. Ostracized by US/Europe; US passed harsher slave laws." }
+        ]
+      },
+
+      "5.6": {
+        code: "Topic 5.6",
+        dates: "Notes: Thu 12/3",
+        title: "Revolutions of Latin America (1810–1824)",
+        desc: "Dissident Creole elites, Enlightenment texts like Bolívar's Jamaica Letter, and Napoleon's invasion of Spain trigger independence across Mexico, South America, and Brazil.",
+        htsSkill: "APWH Skill: Comparison & Continuity/Change — Compare regional independence movements (Mexico, Northern/Southern South America, Brazil) and identify post-independence continuities like caudillos and neo-colonialism.",
+        html: `
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">Three Causes of Latin American Revolutions</h2>
+              <span class="pill pill-royal">Creoles, Ideas &amp; Napoleon</span>
+            </div>
+            <div class="study-grid" style="margin-bottom:0;">
+              <div>
+                <h3 style="font-size:0.98rem; color:var(--accent-crimson); margin-bottom:0.35rem;">1. Dissident Elites (Creoles)</h3>
+                <ul class="notes-list">
+                  <li>Colonial caste structure favored European-born Peninsulares over American-born <span class="cloze">Creoles</span>, who wanted more self-rule, power, and status.</li>
+                  <li>Creoles led the revolutions across the continent, though many feared violent social upheaval like in <span class="cloze">Haiti</span>.</li>
+                  <li>Commoners (<span class="cloze">mestizos and natives</span>) fought for deep social reforms that largely never materialized.</li>
+                  <li><strong>Simón Bolívar:</strong> Inspired by George Washington; sought to unify northern South America into <span class="cloze">"Gran Colombia."</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size:0.98rem; color:var(--accent-crimson); margin-bottom:0.35rem;">2. Enlightenment / Prior Revolutions &amp; 3. Napoleon</h3>
+                <ul class="notes-list">
+                  <li><strong>Enlightenment Texts:</strong> Creoles read Locke, Voltaire, Rousseau, and Jefferson—incorporated directly into Bolívar's famous <span class="cloze">Jamaica Letter</span>.</li>
+                  <li><strong>Prior Revolutions:</strong> Inspired by the American, French, and Haitian revolutions proving colonies could overthrow mother countries.</li>
+                  <li><strong>Napoleon's Trigger (1807–1808):</strong> Napoleon spread revolutionary ideas and <span class="cloze">invaded the Iberian Peninsula</span> (Spain &amp; Portugal), forcing both royal families to flee and creating a power vacuum in the Americas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">Regional Independence Movements Comparison</h2>
+              <span class="pill pill-gold">1810 – 1824</span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Region &amp; Dates</th>
+                    <th>Key Leaders</th>
+                    <th>How Independence Unfolded</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mexico</strong><br>(1810 – 1821)</td>
+                    <td>Father Hidalgo, Father Morelos, General Iturbide</td>
+                    <td>Started as a <span class="cloze">peasant uprising</span> led by Father Hidalgo and continued by Father Morelos. Completed by conservative general <span class="cloze">Iturbide</span> so creoles could keep their status—suppressing the natives and mestizos who started the fight.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Northern South America</strong><br>(1811 – 1824)</td>
+                    <td><span class="cloze">Simón Bolívar</span> (Venezuelan Creole)</td>
+                    <td>Led independence campaigns across Venezuela, Colombia, Ecuador, and Peru; dreamed of a united <span class="cloze">Gran Colombia</span>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Southern South America</strong><br>(1811 – 1824)</td>
+                    <td><span class="cloze">José de San Martín</span> (Argentine Creole)</td>
+                    <td>Liberated Argentina and Chile; famously <span class="cloze">crossed the Andes Mountains</span> to link up with Bolívar's forces.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Brazil</strong><br>(1822)</td>
+                    <td><span class="cloze">Dom Pedro</span> (Portuguese Prince)</td>
+                    <td>Unique <span class="cloze">bloodless revolution</span>: Brazilians signed a petition asking Prince Dom Pedro to rule as an independent constitutional monarch because they refused to return to colonial status.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <h2 class="card-title">Three Effects of Latin American Revolutions</h2>
+              <span class="pill pill-emerald">Continuities &amp; Changes</span>
+            </div>
+            <ul class="notes-list">
+              <li><strong>Effect 1 — New Countries Across Latin America:</strong> Bolívar's attempt at unification (Gran Colombia) failed due to regionalism and geography, fragmenting into separate nations (Colombia, Mexico, Chile, Paraguay, Venezuela, etc.).</li>
+              <li><strong>Effect 2 — Social Changes &amp; Caudillos:</strong> <span class="cloze">Creoles displaced Peninsulares</span> at the top of society; military strongmen known as <span class="cloze">caudillos</span> rose to power; the slave trade ended, followed by gradual emancipation of enslaved people.</li>
+              <li><strong>Effect 3 — Neo-Colonialism &amp; Monroe Doctrine:</strong> Newly independent Latin American nations remained economically dependent on European industrial powers (<span class="cloze">Neo-Colonialism</span>), while the US issued the <span class="cloze">Monroe Doctrine</span> warning Europe against re-colonizing the Americas.</li>
+            </ul>
+          </div>
+        `,
+        flashcards: [
+          { id: "5.6-1", q: "How did Napoleon inadvertently spark the Latin American Revolutions?", a: "Napoleon invaded the Iberian Peninsula (Spain and Portugal), forcing their royal families to flee and creating a colonial power vacuum while spreading Enlightenment ideas." },
+          { id: "5.6-2", q: "Compare how Mexico and Brazil achieved independence.", a: "Mexico (1810-1821): Began as a peasant uprising (Hidalgo & Morelos) but was finished by Creole general Iturbide to protect elite status. Brazil (1822): Bloodless revolution via petition for Prince Dom Pedro to rule." },
+          { id: "5.6-3", q: "Who were Simón Bolívar and José de San Martín?", a: "Bolívar: Venezuelan creole who wrote the Jamaica Letter, liberated Northern South America, and tried to form Gran Colombia. San Martín: Argentine creole who crossed the Andes to liberate Southern South America." },
+          { id: "5.6-4", q: "What were the 3 major effects of the Latin American Revolutions?", a: "1. New independent nations (Gran Colombia failed). 2. Creoles replaced Peninsulares, rise of caudillos, gradual emancipation. 3. Economic Neo-Colonialism (dependence on Europe) & the US Monroe Doctrine." }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       36 APWH PRACTICE QUESTIONS (STIMULUS-BASED + CONTENT/CAUSATION/COMPARISON)
+       ========================================================================== */
+    const QUIZ_QUESTIONS = [
+      // --- TOPIC 5.1 (6 Questions) ---
+      {
+        id: "q1", topic: "5.1",
+        stimulus: "“Reason is the natural revelation, whereby the eternal Father of light and fountain of all knowledge communicates to mankind that portion of truth which he has laid within the reach of their natural faculties.”",
+        source: "John Locke, An Essay Concerning Human Understanding, 1689",
+        question: "Which shared belief of the Enlightenment philosophes is most directly reflected in the excerpt above?",
+        options: [
+          "A. Divine Right monarchs are the sole interpreters of universal truth.",
+          "B. New truths and natural laws can be discovered through human logic and reason.",
+          "C. Mercantilist trade monopolies are essential for national progress.",
+          "D. Medieval scholastic traditions must be preserved without questioning."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Enlightenment philosophes believed that human logic and reason—rather than royal decree or medieval tradition—could uncover universal natural laws. A and D reflect pre-Enlightenment medieval/absolutist views, and C reflects conservative mercantilism."
+      },
+      {
+        id: "q2", topic: "5.1",
+        question: "Which of the following historical developments best explains why the Enlightenment began in Europe?",
+        options: [
+          "A. The abolition of all European monarchies following the Peace of Westphalia",
+          "B. Renaissance humanism, Protestant questioning of Church authority, and reaction against extravagant absolute monarchs",
+          "C. The collapse of maritime trade routes during the Age of Exploration",
+          "D. Universal adoption of laissez-faire economics by seventeenth-century kings"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Per your notes, the Enlightenment grew out of four roots: Renaissance humanism/education, Protestant Reformation questioning of church teachings, backlash against lavish spending by Absolute Monarchs, and curiosity sparked by the Age of Exploration."
+      },
+      {
+        id: "q3", topic: "5.1",
+        question: "A nineteenth-century European statesman who favored traditional monarchy, mercantilist colonial economics, and opposed women's suffrage would best be classified under which ideology?",
+        options: [
+          "A. Classical Liberalism",
+          "B. Radical Feminism",
+          "C. Conservatism",
+          "D. Laissez-faire Republicanism"
+        ],
+        answer: 2,
+        explanation: "Correct: C. Conservatism favored traditional monarchy and mercantilist economics (colonies and heavy government involvement), and did NOT mix with liberalism or feminism."
+      },
+      {
+        id: "q4", topic: "5.1",
+        question: "According to 18th- and 19th-century ideological alignments, how did Nationalism interact with other political movements?",
+        options: [
+          "A. It could mix well with both Liberalism and Conservatism to unify people around shared culture, language, and geography.",
+          "B. It strictly rejected all forms of monarchy and could only exist in laissez-faire republics.",
+          "C. It prevented colonies from ever breaking away from multi-ethnic empires.",
+          "D. It was completely incompatible with both Liberalism and Feminism."
+        ],
+        answer: 0,
+        explanation: "Correct: A. Nationalism unified groups based on common culture, language, religion, and geography, and uniquely could mix well with BOTH Conservatism and Liberalism/Feminism."
+      },
+      {
+        id: "q5", topic: "5.1",
+        question: "Which combination of political and economic principles defines Classical Liberalism during the Age of Revolutions?",
+        options: [
+          "A. Divine Right absolutism and state-controlled mercantilism",
+          "B. Popular sovereignty, three branches of government, natural rights, and laissez-faire economics",
+          "C. Abolition of private property and preservation of feudal estates",
+          "D. Colonial monopolies and censorship of the press"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Liberalism championed freedom of speech, religion, and press, natural rights (life, liberty, property), 3-branch government, popular sovereignty, and laissez-faire (hands-off) economics."
+      },
+      {
+        id: "q6", topic: "5.1",
+        question: "Which pair of rulers best exemplifies the Conservative model of traditional monarchy and state-directed mercantilism?",
+        options: [
+          "A. Toussaint Louverture and Simón Bolívar",
+          "B. John Locke and Jean-Jacques Rousseau",
+          "C. Peter the Great of Russia and Louis XIV of France",
+          "D. Thomas Jefferson and Montesquieu"
+        ],
+        answer: 2,
+        explanation: "Correct: C. Peter the Great and Louis XIV were absolute monarchs who practiced mercantilist economics and traditional royal rule."
+      },
+
+      // --- TOPIC 5.2 (6 Questions) ---
+      {
+        id: "q7", topic: "5.2",
+        stimulus: "“Whenever any Form of Government becomes destructive of these ends [Life, Liberty and the pursuit of Happiness], it is the Right of the People to alter or to abolish it, and to institute new Government...”",
+        source: "United States Declaration of Independence, July 4, 1776",
+        question: "The argument in the excerpt above is most directly adapted from the writings of which Enlightenment thinker?",
+        options: [
+          "A. Baron de Montesquieu",
+          "B. John Locke",
+          "C. Klemens von Metternich",
+          "D. Louis XIV"
+        ],
+        answer: 1,
+        explanation: "Correct: B. John Locke argued that all humans possess Natural Rights (life, liberty, property) and that citizens have the right to overthrow a government that fails to protect them."
+      },
+      {
+        id: "q8", topic: "5.2",
+        question: "What was the most significant economic consequence of the French and Indian War for Great Britain?",
+        options: [
+          "A. Britain lost all of its North American territories to Spain.",
+          "B. Britain accumulated massive war debt and taxed the American colonies on tea, paper, and stamps to pay it off.",
+          "C. Britain adopted laissez-faire policies and eliminated all colonial tariffs.",
+          "D. Britain granted American colonists full voting representation in Parliament."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Although Britain gained North American land from France, the war was enormously expensive, leaving Britain with huge debt that it tried to pay off by taxing colonial tea, paper, and stamps."
+      },
+      {
+        id: "q9", topic: "5.2",
+        question: "Which Enlightenment philosopher directly inspired the United States Constitution's division of government into executive, legislative, and judicial branches?",
+        options: [
+          "A. Montesquieu",
+          "B. Voltaire",
+          "C. Peter the Great",
+          "D. Father Hidalgo"
+        ],
+        answer: 0,
+        explanation: "Correct: A. Montesquieu advocated the Separation of Powers into 3 branches of government so no single ruler could monopolize power."
+      },
+      {
+        id: "q10", topic: "5.2",
+        question: "The American colonial slogan 'No Taxation without Representation' primarily protested which British policy?",
+        options: [
+          "A. British refusal to allow colonists to trade with France during peacetime",
+          "B. Parliament imposing taxes on goods like stamps, paper, and tea without allowing colonists any voice or vote in the British government",
+          "C. The abolition of slavery in the thirteen colonies",
+          "D. British alliances with Simón Bolívar in South America"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Colonists were angered not merely by taxes, but because they had zero representation or say in the British Parliament that passed them."
+      },
+      {
+        id: "q11", topic: "5.2",
+        question: "Voltaire and Jean-Jacques Rousseau most strongly influenced the American Revolution through their advocacy of:",
+        options: [
+          "A. Mercantilist monopolies and hereditary aristocracy",
+          "B. Individual freedoms such as freedom of speech and religion, alongside popular sovereignty",
+          "C. Continental blockades against European trade",
+          "D. Restoration of Divine Right monarchy"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Voltaire and Rousseau championed individual liberties (speech and religion) and the idea that government derives legitimacy from the people."
+      },
+      {
+        id: "q12", topic: "5.2",
+        question: "Why did Great Britain station additional soldiers in North America and restrict colonial westward expansion after the French and Indian War?",
+        options: [
+          "A. To prepare an immediate invasion of Brazil",
+          "B. To prevent colonists from moving onto newly acquired lands and provoking costly conflicts with Native Americans",
+          "C. To enforce the Napoleonic Code across the colonies",
+          "D. To abolish plantation agriculture in Virginia"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Britain won new lands from France but tried to prevent colonists from moving onto those territories, stationing more soldiers—which further increased British expenses and colonial resentment."
+      },
+
+      // --- TOPIC 5.3 (6 Questions) ---
+      {
+        id: "q13", topic: "5.3",
+        stimulus: "“1. Men are born and remain free and equal in rights. Social distinctions may be founded only upon the general good.\n2. The aim of all political association is the preservation of the natural and imprescriptible rights of man. These rights are liberty, property, security, and resistance to oppression.”",
+        source: "Declaration of the Rights of Man and of the Citizen, August 1789",
+        question: "The passage of this document in August 1789 directly challenged which foundational pillar of the French Ancien Régime?",
+        options: [
+          "A. The legal tax exemptions and hereditary privileges of the First and Second Estates",
+          "B. The Napoleonic Code's restriction on women's property rights",
+          "C. The Congress of Vienna's balance-of-power alliance",
+          "D. The Monroe Doctrine's ban on European colonization"
+        ],
+        answer: 0,
+        explanation: "Correct: A. By declaring all men equal in rights and ending feudal social distinctions, the Declaration dismantled the legal privileges of the Clergy (1st Estate) and Nobility (2nd Estate)."
+      },
+      {
+        id: "q14", topic: "5.3",
+        question: "Which demographic and economic imbalance best illustrates the social unrest in pre-revolutionary France?",
+        options: [
+          "A. The First Estate made up 98% of the population but owned only 1% of the land.",
+          "B. The Third Estate comprised 98% of the population and paid nearly all taxes, while the First and Second Estates (2% combined) owned 40–45% of the land and paid almost no taxes.",
+          "C. The Second Estate consisted of poor urban laborers who owned 50% of French farmland.",
+          "D. All three estates paid equal percentages of their income in land taxes."
+        ],
+        answer: 1,
+        explanation: "Correct: B. The First Estate (0.4% pop, 10–15% land) and Second Estate (1.6% pop, 30% land) were exempt from taxes, placing the entire fiscal burden on the Third Estate (98% pop, 50% land)."
+      },
+      {
+        id: "q15", topic: "5.3",
+        question: "How did the reigns of Louis XIV, Louis XV, and Louis XVI collectively contribute to the outbreak of the French Revolution?",
+        options: [
+          "A. All three kings abandoned Versailles and governed as constitutional monarchs.",
+          "B. All three claimed Divine Right absolutism and accumulated massive national debt through lavish palace spending and costly wars.",
+          "C. All three eliminated taxes on the Third Estate and taxed the Catholic Church heavily.",
+          "D. All three supported the Tennis Court Oath and the National Assembly."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Louis XIV (72 yrs), Louis XV (64 yrs), and Louis XVI (18 yrs) all ruled by Divine Right and created a massive spending/debt crisis through Versailles and foreign wars."
+      },
+      {
+        id: "q16", topic: "5.3",
+        question: "Which sequence places key events of the French Revolution in accurate chronological order?",
+        options: [
+          "A. Reign of Terror → Storming of the Bastille → Tennis Court Oath → Execution of Louis XVI",
+          "B. Tennis Court Oath → Storming of the Bastille → Women's March on Versailles → Execution of Louis XVI → Reign of Terror",
+          "C. Execution of Louis XVI → Declaration of the Rights of Man → Flight to Varennes → Tennis Court Oath",
+          "D. Women's March on Versailles → Tennis Court Oath → Reign of Terror → Storming of the Bastille"
+        ],
+        answer: 1,
+        explanation: "Correct: B. June 1789 (Tennis Court Oath) → July 14, 1789 (Bastille) → Oct 1789 (Women's March) → June 1791 (Flight to Varennes) → Jan 1793 (Execution of Louis XVI) → Sept 1793–July 1794 (Reign of Terror)."
+      },
+      {
+        id: "q17", topic: "5.3",
+        question: "What immediate environmental and economic crisis worsened conditions for the Third Estate in 1788–1789?",
+        options: [
+          "A. A collapse in global coffee prices caused by Haitian independence",
+          "B. Bad harvests of wheat and grain that drove up the price of bread",
+          "C. Napoleon's Continental System blocking British grain imports",
+          "D. Gold inflation caused by the sale of the Louisiana Territory"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Severe weather and bad harvests of wheat/grain caused bread prices to skyrocket, starving French peasants and motivating the Women's March on Versailles."
+      },
+      {
+        id: "q18", topic: "5.3",
+        question: "Which of the following was a major global effect of the French Revolution?",
+        options: [
+          "A. The permanent disappearance of nationalism in Western Europe",
+          "B. The spread of Enlightenment natural rights and nationalism across Europe, plus direct inspiration for the Haitian and Latin American revolutions",
+          "C. The immediate abolition of monarchy in Russia, Austria, and Prussia",
+          "D. The end of all European involvement in the Atlantic world"
+        ],
+        answer: 1,
+        explanation: "Correct: B. The French Revolution spread Enlightenment rights and nationalism throughout Europe and directly inspired revolutions in Haiti and Latin America."
+      },
+
+      // --- TOPIC 5.4 (6 Questions) ---
+      {
+        id: "q19", topic: "5.4",
+        stimulus: "“The great question is to establish a just equilibrium among the powers... France must be restored to her ancient limits, surrounded by strengthened neighboring states, and returned to the legitimate rule of her historic dynasty so that revolutionary chaos may never again disturb Europe.”",
+        source: "Diplomatic Memorandum from the Congress of Vienna, 1814–1815",
+        question: "The policy described in the excerpt was championed by which conservative Austrian statesman?",
+        options: [
+          "A. Maximilien Robespierre",
+          "B. Klemens von Metternich",
+          "C. Toussaint Louverture",
+          "D. Simón Bolívar"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Klemens von Metternich of Austria hosted the Congress of Vienna, opposed the Enlightenment, redrew France's borders, strengthened neighbors (Swiss/Dutch), and restored monarchies (Louis XVIII)."
+      },
+      {
+        id: "q20", topic: "5.4",
+        question: "Which statement accurately captures a major contradiction within the Napoleonic Code?",
+        options: [
+          "A. It granted full political equality to women while stripping men of property rights.",
+          "B. It established legal equality for all men and religious freedom, yet deprived women of individual rights and reintroduced colonial slavery.",
+          "C. It abolished public education while restoring feudal taxes on peasants.",
+          "D. It ended French rule in Europe while expanding French colonies in North America."
+        ],
+        answer: 1,
+        explanation: "Correct: B. The Napoleonic Code created uniform laws, religious freedom, and equality for men, but took away women's individual rights and reintroduced colonial slavery."
+      },
+      {
+        id: "q21", topic: "5.4",
+        question: "Why did Napoleon's 1812 invasion of Russia end in catastrophic failure?",
+        options: [
+          "A. The British Royal Navy blockaded Moscow.",
+          "B. Russian forces utilized scorched-earth tactics, burning crops and shelter and forcing Napoleon into a deadly retreat.",
+          "C. Toussaint Louverture led a Russian peasant uprising against French troops.",
+          "D. Napoleon sold Russian territory to the United States to fund the war."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Russia used scorched-earth tactics—destroying food and supplies as they retreated—leaving Napoleon's Grand Army starving and freezing."
+      },
+      {
+        id: "q22", topic: "5.4",
+        question: "Why did Napoleon sell the 828,000-square-mile Louisiana Territory to the United States?",
+        options: [
+          "A. To obey the decisions of the Congress of Vienna",
+          "B. Because he needed money to finance his European wars and cancel US debt",
+          "C. To reward the United States for joining the Continental System against Britain",
+          "D. Because Louisiana had no strategic rivers or ports"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Needing cash for his European wars (and after losing Haiti), Napoleon sold Louisiana (828k sq mi across 15 future states) to the US and canceled debt owed to the US."
+      },
+      {
+        id: "q23", topic: "5.4",
+        question: "What was the purpose of Napoleon's Continental System, and what unintended consequence did it trigger?",
+        options: [
+          "A. It aimed to blockade Britain from trading with mainland Europe, leading Napoleon to invade Spain and Portugal to enforce it.",
+          "B. It created a free-trade alliance between Britain, France, and Russia.",
+          "C. It abolished tariffs across all Atlantic colonies.",
+          "D. It exiled Louis XVIII to the island of Elba."
+        ],
+        answer: 0,
+        explanation: "Correct: A. The Continental System tried to economically strangle Britain via blockade; enforcing it dragged Napoleon into disastrous invasions of Spain/Portugal and Russia."
+      },
+      {
+        id: "q24", topic: "5.4",
+        question: "Which sequence accurately describes the final phase of Napoleon's rule in 1814–1815?",
+        options: [
+          "A. Defeat at Waterloo → Coup d'état against the Directory → Exile to Elba",
+          "B. Exile to Elba (May 1814) → Escape and 'Hundred Days' rule (Feb 1815) → Final defeat at Waterloo (June 1815)",
+          "C. Louisiana Purchase → Invasion of Russia → Tennis Court Oath",
+          "D. Congress of Vienna → Execution of Louis XVI → Continental System"
+        ],
+        answer: 1,
+        explanation: "Correct: B. After Russia, Napoleon was exiled to Elba (May 1814), returned in Feb 1815 for the Hundred Days, and was defeated at Waterloo in June 1815."
+      },
+
+      // --- TOPIC 5.5 (6 Questions) ---
+      {
+        id: "q25", topic: "5.5",
+        stimulus: "“We have dared to be free, let us be thus by ourselves and for ourselves... Never again shall a colonist or a European set his foot upon this territory with the title of master or proprietor.”",
+        source: "Haitian Declaration of Independence, January 1, 1804",
+        question: "Which event directly provoked Haitians to fight for total independence and issue the declaration above in January 1804?",
+        options: [
+          "A. Spain's decision to abolish slavery across South America",
+          "B. Napoleon's June 1802 expedition attempting to reintroduce plantation slavery in Haiti",
+          "C. The United States Congress passing the Monroe Doctrine",
+          "D. Klemens von Metternich's invasion of the Caribbean"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Although France had abolished slavery in Feb 1794, Napoleon tried to reintroduce slavery in June 1802 to extract plantation profits, infuriating Haitians and leading to independence in Jan 1804."
+      },
+      {
+        id: "q26", topic: "5.5",
+        question: "Which economic statistic best explains why France fought so fiercely to retain control of Saint-Domingue (Haiti)?",
+        options: [
+          "A. Haiti was the largest producer of industrial steel in the Western Hemisphere.",
+          "B. Haiti's 8,000 plantations produced 40% of the world's sugar and 60% of the world's coffee using 500,000 enslaved workers.",
+          "C. Haiti held the largest silver mines in the Spanish Empire.",
+          "D. Haiti supplied 90% of Europe's wheat and bread."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Saint-Domingue was France's richest colony: 8,000 plantations generated 40% of global sugar and 60% of global coffee via 500,000 enslaved people (90% of the population)."
+      },
+      {
+        id: "q27", topic: "5.5",
+        question: "How did the French Revolution's Declaration of the Rights of Man trigger political conflict in colonial Haiti?",
+        options: [
+          "A. It immediately freed all 500,000 enslaved people in 1789.",
+          "B. It granted full citizenship to wealthy, property-owning free people of color (mulattoes), sparking violent clashes with white planters (grand blancs) and working-class whites (petit blancs).",
+          "C. It transferred ownership of Haiti to the United States.",
+          "D. It crowned Toussaint Louverture as King of France."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Granting citizenship to property-owning free people of color destabilized Haiti's four-tier racial caste system, creating civil war among whites and free people of color right before the Aug 1791 slave revolt."
+      },
+      {
+        id: "q28", topic: "5.5",
+        question: "Why did the revolutionary French government officially abolish slavery in Haiti and all French colonies in February 1794?",
+        options: [
+          "A. To gain the military alliance of Toussaint Louverture and formerly enslaved soldiers against invading Spanish and British forces",
+          "B. Because Napoleon ordered the end of all sugar plantations",
+          "C. Because the Congress of Vienna demanded abolition",
+          "D. To encourage Haitian planters to join the United States"
+        ],
+        answer: 0,
+        explanation: "Correct: A. By abolishing slavery in Feb 1794, France won the support of Toussaint Louverture's forces, enabling France to defeat Spain (which had backed slave rebels) and Britain."
+      },
+      {
+        id: "q29", topic: "5.5",
+        question: "How did the United States and European colonial powers respond to Haiti after it achieved independence in 1804?",
+        options: [
+          "A. They immediately welcomed Haiti into free-trade alliances and abolished slavery across North America.",
+          "B. Fearing a 'second Haiti,' they ostracized Haiti diplomatically and economically, while the US passed harsher slave laws.",
+          "C. They appointed Toussaint Louverture as president of Gran Colombia.",
+          "D. They financed the reconstruction of Haitian sugar plantations."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Terrified that the world's first Black republic and successful slave revolt would inspire uprisings elsewhere, the US and European powers isolated Haiti and the US enacted tougher slave codes."
+      },
+      {
+        id: "q30", topic: "5.5",
+        question: "In what concrete way did independent Haiti support other anti-colonial movements in the Americas?",
+        options: [
+          "A. By sending troops to help Britain suppress the American Revolution",
+          "B. By providing refuge and military/financial aid to Latin American revolutionary leaders such as Simón Bolívar",
+          "C. By enforcing the Continental System in Mexico",
+          "D. By signing a military alliance with King Ferdinand VII of Spain"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Haiti served as a beacon of freedom and provided direct aid to Simón Bolívar, even though many Latin American creole elites later showed hypocrisy toward Haiti."
+      },
+
+      // --- TOPIC 5.6 (6 Questions) ---
+      {
+        id: "q31", topic: "5.6",
+        stimulus: "“Americans today, and perhaps to a greater extent than ever before, who live within the Spanish system occupy a position in society no better than that of serfs destined for labor... We were cut off and, as it were, removed from the world in relation to the science of government and administration of the state.”",
+        source: "Simón Bolívar, The Jamaica Letter, 1815",
+        question: "Which social class's grievances is Simón Bolívar primarily expressing in the excerpt above?",
+        options: [
+          "A. Peninsulares (Spanish-born colonial officials)",
+          "B. Creoles (American-born elites of European descent denied top political power)",
+          "C. Petit Blancs in French Saint-Domingue",
+          "D. Prussian Junkers at the Congress of Vienna"
+        ],
+        answer: 1,
+        explanation: "Correct: B. Bolívar was a Venezuelan Creole. Creoles were wealthy, Enlightenment-educated elites born in the Americas who resented being excluded from top political power held by Peninsulares."
+      },
+      {
+        id: "q32", topic: "5.6",
+        question: "How did Napoleon Bonaparte's actions in Europe directly trigger the Latin American Wars of Independence?",
+        options: [
+          "A. Napoleon invaded Spain and Portugal (the Iberian Peninsula), forcing their royal families to flee and creating a political power vacuum in the colonies.",
+          "B. Napoleon sold Mexico and Peru to Great Britain.",
+          "C. Napoleon abolished Catholicism throughout South America.",
+          "D. Napoleon personally led armies across the Andes Mountains."
+        ],
+        answer: 0,
+        explanation: "Correct: A. When Napoleon invaded Spain and Portugal, both royal families fled, giving Creole elites the opportunity to form local juntas and push for independence."
+      },
+      {
+        id: "q33", topic: "5.6",
+        question: "How did the Mexican War of Independence (1810–1821) change leadership and social goals over time?",
+        options: [
+          "A. It began as a bloodless petition by Portuguese nobles and ended with a communist republic.",
+          "B. It began as a peasant uprising led by Fathers Hidalgo and Morelos, but was completed by conservative general Iturbide to protect Creole status while suppressing natives and mestizos.",
+          "C. It was led from start to finish by Simón Bolívar and José de San Martín.",
+          "D. It resulted in Mexico becoming a colony of Haiti."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Father Hidalgo and Father Morelos led a radical peasant/mestizo uprising, which frightened Creoles; General Iturbide then took over to secure independence while keeping Creoles in power and suppressing lower classes."
+      },
+      {
+        id: "q34", topic: "5.6",
+        question: "How did Brazil's path to independence in 1822 differ from the revolutions in Spanish South America?",
+        options: [
+          "A. Brazil achieved a largely bloodless independence when Brazilians petitioned Portuguese Prince Dom Pedro to rule as an independent constitutional monarch.",
+          "B. Brazil fought a twenty-year guerrilla war led by Father Morelos.",
+          "C. Brazil was liberated when José de San Martín crossed the Andes into Rio de Janeiro.",
+          "D. Brazil immediately abolished slavery and established a peasant democracy in 1822."
+        ],
+        answer: 0,
+        explanation: "Correct: A. Unlike Spanish America's bloody wars, Brazil experienced a bloodless revolution in 1822 via a petition asking Prince Dom Pedro to rule rather than returning Brazil to colonial status."
+      },
+      {
+        id: "q35", topic: "5.6",
+        question: "Which military leader liberated Southern South America (Argentina and Chile) and crossed the Andes Mountains to link up with Simón Bolívar?",
+        options: [
+          "A. José de San Martín",
+          "B. Dom Pedro",
+          "C. Agustín de Iturbide",
+          "D. Toussaint Louverture"
+        ],
+        answer: 0,
+        explanation: "Correct: A. José de San Martín, an Argentine Creole, led independence in Southern South America and crossed the Andes Mountains to join forces with Bolívar."
+      },
+      {
+        id: "q36", topic: "5.6",
+        question: "Which of the following best describes the post-independence realities (continuities) in 19th-century Latin America?",
+        options: [
+          "A. Simón Bolívar successfully united all of South America into a single superpower called Gran Colombia.",
+          "B. Creoles replaced Peninsulares at the top, military strongmen (caudillos) rose to power, and nations faced economic neo-colonialism alongside the US Monroe Doctrine.",
+          "C. Complete economic independence from European markets was achieved within five years.",
+          "D. Native Americans and mestizos gained equal land ownership and political control across every republic."
+        ],
+        answer: 1,
+        explanation: "Correct: B. Gran Colombia failed and fragmented; Creoles displaced Peninsulares; caudillos seized power; slavery ended gradually; and Latin America remained economically dependent on Europe (Neo-Colonialism) while the US issued the Monroe Doctrine."
+      }
+    ];
+
+    /* ==========================================================================
+       APPLICATION STATE
+       ========================================================================== */
+    let state = {
+      currentTopic: "5.1",
+      currentMode: "study", // 'study' | 'quiz' | 'labs'
+      darkMode: false,
+      activeRecall: false,
+      fcIndex: 0,
+      fcFlipped: false,
+      masteredCards: new Set(),
+      // Quiz state
+      quizFilter: "ALL",
+      quizQuestions: [],
+      quizIndex: 0,
+      quizSelectedOption: null,
+      quizResults: [], // { topic, correct }
+      quizFinished: false,
+      // Labs state
+      selectedIdeologies: [],
+      chronoOrder: [
+        { id: "c4", year: "1804", label: "Haitian Declaration of Independence (Jan 1804)", rank: 4 },
+        { id: "c1", year: "1789", label: "Storming of the Bastille & Declaration of Rights of Man (1789)", rank: 1 },
+        { id: "c6", year: "1822", label: "Dom Pedro Leads Brazil's Bloodless Independence (1822)", rank: 6 },
+        { id: "c2", year: "1793–94", label: "Execution of Louis XVI & Reign of Terror (1793–1794)", rank: 2 },
+        { id: "c5", year: "1815", label: "Napoleon's Defeat at Waterloo & Congress of Vienna (1815)", rank: 5 },
+        { id: "c3", year: "1799", label: "Napoleon's Coup d'État Overthrows the Directory (1799)", rank: 3 }
+      ],
+      chronoChecked: false
+    };
+
+    /* ==========================================================================
+       NAVIGATION & THEME CONTROLS
+       ========================================================================== */
+    function toggleSidebar(open) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebarBackdrop");
+      if (open) {
+        sb.classList.add("open");
+        bd.classList.add("open");
+      } else {
+        sb.classList.remove("open");
+        bd.classList.remove("open");
+      }
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle("dark-mode", state.darkMode);
+      document.getElementById("darkModeBtn").textContent = state.darkMode ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+
+    function toggleActiveRecall() {
+      state.activeRecall = !state.activeRecall;
+      document.body.classList.toggle("recall-mode", state.activeRecall);
+      const btn = document.getElementById("activeRecallBtn");
+      btn.textContent = state.activeRecall ? "🙈 Active Recall: ON (Click blanks)" : "👁️ Active Recall: OFF";
+      btn.classList.toggle("active-recall-on", state.activeRecall);
+    }
+
+    function selectTopic(topicId) {
+      state.currentTopic = topicId;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      updateSidebarHighlight();
+      toggleSidebar(false);
+      if (state.currentMode !== "study") {
+        switchMode("study");
+      } else {
+        render();
+      }
+    }
+
+    function switchMode(mode, optionalQuizFilter) {
+      state.currentMode = mode;
+      document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById("tab-" + mode).classList.add("active");
+      toggleSidebar(false);
+
+      if (mode === "quiz") {
+        const filter = optionalQuizFilter || state.currentTopic;
+        startQuiz(filter);
+        return;
+      }
+      render();
+    }
+
+    function updateSidebarHighlight() {
+      document.querySelectorAll(".nav-btn[data-topic]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-topic") === state.currentTopic);
+      });
+    }
+
+    function updateMasteryUI() {
+      const total = 24;
+      const count = state.masteredCards.size;
+      document.getElementById("masteryCountText").textContent = `${count} / ${total}`;
+      document.getElementById("masteryBarFill").style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    /* ==========================================================================
+       STUDY GUIDE & FLASHCARD RENDERING
+       ========================================================================== */
+    function renderStudyView() {
+      const mod = CURRICULUM[state.currentTopic];
+      const cards = mod.flashcards;
+      const currentCard = cards[state.fcIndex];
+      const isMastered = state.masteredCards.has(currentCard.id);
+
+      const topicKeys = Object.keys(CURRICULUM);
+      const idx = topicKeys.indexOf(state.currentTopic);
+      const prevTopic = idx > 0 ? topicKeys[idx - 1] : null;
+      const nextTopic = idx < topicKeys.length - 1 ? topicKeys[idx + 1] : null;
+
+      return `
+        <section class="module-header">
+          <div class="module-meta">
+            <span class="pill pill-gold">${mod.code}</span>
+            <span class="pill pill-royal">${mod.dates}</span>
+            ${isMastered ? '<span class="pill pill-emerald">✓ Card Mastered</span>' : ''}
+          </div>
+          <h2 class="module-title">${mod.title}</h2>
+          <p class="module-desc">${mod.desc}</p>
+        </section>
+
+        <div class="hts-box">
+          <div class="hts-title">🎯 AP World History Exam Focus</div>
+          <div class="hts-text">${mod.htsSkill}</div>
+        </div>
+
+        ${mod.html}
+
+        <!-- Interactive Topic Flashcards -->
+        <section class="flashcard-panel">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">🃏 ${mod.code} Active Recall Flashcards</h3>
+              <p style="font-size:0.83rem; color:var(--text-muted);">Click the card to flip between prompt and class-notes answer.</p>
+            </div>
+            <span class="pill pill-gold">Card ${state.fcIndex + 1} of ${cards.length}</span>
+          </div>
+
+          <div class="flashcard-stage ${state.fcFlipped ? 'flipped' : ''}" onclick="flipCard()">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="fc-label">Prompt • Click to Flip</span>
+                <div class="fc-text">${currentCard.q}</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="fc-label">Class Notes Answer</span>
+                <div class="fc-text">${currentCard.a}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" onclick="prevCard()">← Previous</button>
+            <button class="btn btn-primary" onclick="flipCard()">🔄 Flip Card</button>
+            <button class="btn" style="${isMastered ? 'border-color:var(--accent-emerald); color:var(--accent-emerald);' : ''}" onclick="toggleMasterCard('${currentCard.id}')">
+              ${isMastered ? '✅ Mastered' : '☆ Mark Mastered'}
+            </button>
+            <button class="btn" onclick="nextCard()">Next →</button>
+          </div>
+        </section>
+
+        <!-- Bottom Topic Navigation & Direct Quiz Launch -->
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:1.75rem;">
+          <div>
+            ${prevTopic ? `<button class="btn" onclick="selectTopic('${prevTopic}')">← Prev: Topic ${prevTopic}</button>` : ''}
+          </div>
+          <button class="btn btn-primary" onclick="switchMode('quiz', '${state.currentTopic}')">
+            ✍️ Take ${mod.code} Practice Quiz (6 Questions)
+          </button>
+          <div>
+            ${nextTopic ? `<button class="btn" onclick="selectTopic('${nextTopic}')">Next: Topic ${nextTopic} →</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function flipCard() {
+      state.fcFlipped = !state.fcFlipped;
+      render();
+    }
+
+    function nextCard() {
+      const len = CURRICULUM[state.currentTopic].flashcards.length;
+      state.fcIndex = (state.fcIndex + 1) % len;
+      state.fcFlipped = false;
+      render();
+    }
+
+    function prevCard() {
+      const len = CURRICULUM[state.currentTopic].flashcards.length;
+      state.fcIndex = (state.fcIndex - 1 + len) % len;
+      state.fcFlipped = false;
+      render();
+    }
+
+    function toggleMasterCard(cardId) {
+      if (state.masteredCards.has(cardId)) {
+        state.masteredCards.delete(cardId);
+      } else {
+        state.masteredCards.add(cardId);
+      }
+      updateMasteryUI();
+      render();
+    }
+
+    /* ==========================================================================
+       PRACTICE QUIZ ENGINE
+       ========================================================================== */
+    function startQuiz(filter) {
+      state.quizFilter = filter;
+      const pool = filter === "ALL"
+        ? [...QUIZ_QUESTIONS]
+        : QUIZ_QUESTIONS.filter(q => q.topic === filter);
+
+      // Shuffle slightly for fresh practice while keeping coherent flow
+      state.quizQuestions = pool.sort(() => Math.random() - 0.5);
+      state.quizIndex = 0;
+      state.quizSelectedOption = null;
+      state.quizResults = [];
+      state.quizFinished = false;
+      render();
+    }
+
+    function selectQuizAnswer(optIdx) {
+      if (state.quizSelectedOption !== null) return;
+      state.quizSelectedOption = optIdx;
+      const q = state.quizQuestions[state.quizIndex];
+      state.quizResults.push({
+        topic: q.topic,
+        correct: optIdx === q.answer
+      });
+      render();
+    }
+
+    function nextQuizQuestion() {
+      if (state.quizIndex + 1 < state.quizQuestions.length) {
+        state.quizIndex++;
+        state.quizSelectedOption = null;
+      } else {
+        state.quizFinished = true;
+      }
+      render();
+    }
+
+    function renderQuizView() {
+      const filterBar = `
+        <div class="quiz-controls-bar">
+          <div class="quiz-filter-group">
+            <label for="quizTopicSelect" style="font-weight:700; font-size:0.9rem;">Quiz Scope:</label>
+            <select id="quizTopicSelect" class="topic-select" onchange="startQuiz(this.value)">
+              <option value="ALL" ${state.quizFilter === 'ALL' ? 'selected' : ''}>Full Unit 5 Mock Exam (All 36 Questions)</option>
+              <option value="5.1" ${state.quizFilter === '5.1' ? 'selected' : ''}>Topic 5.1: Enlightenment &amp; Ideologies (6 Qs)</option>
+              <option value="5.2" ${state.quizFilter === '5.2' ? 'selected' : ''}>Topic 5.2: Nationalism &amp; American Rev (6 Qs)</option>
+              <option value="5.3" ${state.quizFilter === '5.3' ? 'selected' : ''}>Topic 5.3: French Revolution (6 Qs)</option>
+              <option value="5.4" ${state.quizFilter === '5.4' ? 'selected' : ''}>Topic 5.4: Napoleon &amp; Congress of Vienna (6 Qs)</option>
+              <option value="5.5" ${state.quizFilter === '5.5' ? 'selected' : ''}>Topic 5.5: Haitian Revolution (6 Qs)</option>
+              <option value="5.6" ${state.quizFilter === '5.6' ? 'selected' : ''}>Topic 5.6: Latin American Revolutions (6 Qs)</option>
+            </select>
+          </div>
+          <button class="btn" onclick="startQuiz('${state.quizFilter}')">🔄 Restart Quiz</button>
+        </div>
+      `;
+
+      if (state.quizFinished) {
+        const total = state.quizResults.length;
+        const score = state.quizResults.filter(r => r.correct).length;
+        const pct = Math.round((score / total) * 100);
+        let apScore = "2 (Developing)";
+        if (pct >= 80) apScore = "5 (Extremely Well Qualified)";
+        else if (pct >= 68) apScore = "4 (Well Qualified)";
+        else if (pct >= 52) apScore = "3 (Qualified)";
+
+        // Breakdown by topic
+        const breakdownRows = Object.keys(CURRICULUM).map(tKey => {
+          const tItems = state.quizResults.filter(r => r.topic === tKey);
+          if (tItems.length === 0) return "";
+          const tCorrect = tItems.filter(r => r.correct).length;
+          const tPct = Math.round((tCorrect / tItems.length) * 100);
+          return `
+            <tr>
+              <td><strong>${CURRICULUM[tKey].code}: ${CURRICULUM[tKey].title}</strong></td>
+              <td>${tCorrect} / ${tItems.length}</td>
+              <td><span class="pill ${tPct >= 70 ? 'pill-emerald' : 'pill-crimson'}">${tPct}%</span></td>
+              <td><button class="btn" onclick="selectTopic('${tKey}')">Review Notes</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          ${filterBar}
+          <div class="card card-full" style="text-align:center; padding:2rem;">
+            <span class="pill pill-gold">APWH Unit 5 Assessment Complete</span>
+            <h2 class="module-title" style="margin-top:0.6rem;">You Scored ${score} / ${total} (${pct}%)</h2>
+            <p style="font-size:1.05rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+              Projected AP Exam Rubric Tier: <strong style="color:var(--accent-royal);">${apScore}</strong>
+            </p>
+            <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.75rem;">
+              <button class="btn btn-primary" onclick="startQuiz('${state.quizFilter}')">Retake This Quiz</button>
+              <button class="btn" onclick="switchMode('study')">Back to Crash Course</button>
+            </div>
+
+            <div class="table-wrap" style="text-align:left;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>APWH Unit 5 Topic</th>
+                    <th>Score</th>
+                    <th>Accuracy</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>${breakdownRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      const q = state.quizQuestions[state.quizIndex];
+      const answered = state.quizSelectedOption !== null;
+      const letters = ["A", "B", "C", "D"];
+
+      const optionsHtml = q.options.map((optText, idx) => {
+        let cls = "option-btn";
+        if (answered) {
+          if (idx === q.answer) cls += " correct";
+          else if (idx === state.quizSelectedOption) cls += " incorrect";
+        }
+        // Strip leading "A. " since we render a crisp letter badge
+        const cleanText = optText.replace(/^[A-D]\.\s*/, "");
+        return `
+          <button class="${cls}" ${answered ? 'disabled' : ''} onclick="selectQuizAnswer(${idx})">
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${cleanText}</span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        ${filterBar}
+        <div class="card card-full">
+          <div class="card-header">
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <span class="pill pill-royal">Question ${state.quizIndex + 1} of ${state.quizQuestions.length}</span>
+              <span class="pill pill-gold">Topic ${q.topic}</span>
+              ${q.stimulus ? '<span class="pill pill-crimson">Primary Source Stimulus</span>' : ''}
+            </div>
+            <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">
+              Score so far: ${state.quizResults.filter(r => r.correct).length}/${state.quizResults.length}
+            </span>
+          </div>
+
+          ${q.stimulus ? `
+            <div class="stimulus-box">
+              <div class="stimulus-quote">${q.stimulus}</div>
+              <div class="stimulus-source">— ${q.source}</div>
+            </div>
+          ` : ''}
+
+          <div class="question-stem">${q.question}</div>
+
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${answered ? `
+            <div class="explanation-box">
+              <div style="font-weight:800; margin-bottom:0.3rem; color:${state.quizSelectedOption === q.answer ? 'var(--accent-emerald)' : 'var(--accent-crimson)'};">
+                ${state.quizSelectedOption === q.answer ? '✅ Correct!' : '❌ Incorrect'}
+              </div>
+              <p style="font-size:0.93rem; color:var(--text-secondary); margin-bottom:0.85rem;">${q.explanation}</p>
+              <button class="btn btn-primary" onclick="nextQuizQuestion()">
+                ${state.quizIndex + 1 < state.quizQuestions.length ? 'Next Question →' : 'View Final Score Breakdown →'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE LABS (IDEOLOGY COMPATIBILITY LAB & CHRONOLOGY SORTER)
+       ========================================================================== */
+    function toggleIdeologySelection(name) {
+      const idx = state.selectedIdeologies.indexOf(name);
+      if (idx > -1) {
+        state.selectedIdeologies.splice(idx, 1);
+      } else {
+        if (state.selectedIdeologies.length >= 2) {
+          state.selectedIdeologies.shift();
+        }
+        state.selectedIdeologies.push(name);
+      }
+      render();
+    }
+
+    function evaluateIdeologyPair(pair) {
+      if (pair.length < 2) {
+        return `<p style="color:var(--text-muted); font-size:0.92rem;">Select any <strong>two ideologies</strong> above to test how they mixed during the 1750–1900 revolutionary era (from your Tuesday 11/17 notes).</p>`;
+      }
+      const set = new Set(pair);
+      if (set.has("Conservatism") && set.has("Liberalism")) {
+        return `<div class="hts-box" style="border-color:var(--accent-crimson); background:var(--accent-crimson-bg); margin-bottom:0;">
+          <div class="hts-title" style="color:var(--accent-crimson);">❌ Incompatible Clash</div>
+          <div class="hts-text"><strong>Conservatism + Liberalism DO NOT MIX.</strong> Conservatives defended Divine Right monarchy and mercantilism (e.g., Metternich, Louis XIV), whereas Liberals demanded natural rights, 3 branches of government, popular sovereignty, and laissez-faire economics.</div>
+        </div>`;
+      }
+      if (set.has("Conservatism") && set.has("Feminism")) {
+        return `<div class="hts-box" style="border-color:var(--accent-crimson); background:var(--accent-crimson-bg); margin-bottom:0;">
+          <div class="hts-title" style="color:var(--accent-crimson);">❌ Incompatible Clash</div>
+          <div class="hts-text"><strong>Conservatism + Feminism DO NOT MIX.</strong> Traditional patriarchal hierarchies and hereditary monarchy directly opposed women's legal and political equality.</div>
+        </div>`;
+      }
+      if (set.has("Conservatism") && set.has("Nationalism")) {
+        return `<div class="hts-box" style="border-color:var(--accent-emerald); background:var(--accent-emerald-bg); margin-bottom:0;">
+          <div class="hts-title" style="color:var(--accent-emerald);">✅ Compatible Alliance</div>
+          <div class="hts-text"><strong>Conservatism + Nationalism CAN MIX WELL.</strong> Traditional monarchs and conservative leaders often used shared culture, language, and religion to rally national loyalty to the crown and state.</div>
+        </div>`;
+      }
+      if (set.has("Liberalism") && set.has("Nationalism")) {
+        return `<div class="hts-box" style="border-color:var(--accent-emerald); background:var(--accent-emerald-bg); margin-bottom:0;">
+          <div class="hts-title" style="color:var(--accent-emerald);">✅ Revolutionary Synergy</div>
+          <div class="hts-text"><strong>Liberalism + Nationalism MIX WELL.</strong> Thinkers and revolutionaries like <strong>Simón Bolívar</strong> and <strong>Toussaint Louverture</strong> combined Enlightenment natural rights/popular sovereignty with national identity to break away from empires.</div>
+        </div>`;
+      }
+      if (set.has("Liberalism") && set.has("Feminism")) {
+        return `<div class="hts-box" style="border-color:var(--accent-emerald); background:var(--accent-emerald-bg); margin-bottom:0;">
+          <div class="hts-title" style="color:var(--accent-emerald);">✅ Natural Rights Extension</div>
+          <div class="hts-text"><strong>Liberalism + Feminism MIX WELL.</strong> Enlightenment natural rights, freedom of speech, and legal equality provided the philosophical foundation for early feminist demands.</div>
+        </div>`;
+      }
+      if (set.has("Nationalism") && set.has("Feminism")) {
+        return `<div class="hts-box" style="border-color:var(--accent-emerald); background:var(--accent-emerald-bg); margin-bottom:0;">
+          <div class="hts-title" style="color:var(--accent-emerald);">✅ Compatible Movement</div>
+          <div class="hts-text"><strong>Nationalism + Feminism CAN MIX WELL.</strong> Women actively participated in nationalist movements (such as the Women's March on Versailles) while advocating for expanded rights within the nation.</div>
+        </div>`;
+      }
+      return "";
+    }
+
+    function moveChronoItem(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= state.chronoOrder.length) return;
+      const temp = state.chronoOrder[index];
+      state.chronoOrder[index] = state.chronoOrder[target];
+      state.chronoOrder[target] = temp;
+      state.chronoChecked = false;
+      render();
+    }
+
+    function checkChronoOrder() {
+      state.chronoChecked = true;
+      render();
+    }
+
+    function renderLabsView() {
+      const ideos = ["Conservatism", "Liberalism", "Nationalism", "Feminism"];
+      const ideoButtons = ideos.map(name => `
+        <button class="ideo-select-btn ${state.selectedIdeologies.includes(name) ? 'selected' : ''}" onclick="toggleIdeologySelection('${name}')">
+          ${state.selectedIdeologies.includes(name) ? '✓ ' : ''}${name}
+        </button>
+      `).join("");
+
+      const allCorrect = state.chronoOrder.every((item, idx) => item.rank === idx + 1);
+
+      const chronoHtml = state.chronoOrder.map((item, idx) => {
+        const isRightPos = item.rank === idx + 1;
+        let borderStyle = "";
+        if (state.chronoChecked) {
+          borderStyle = isRightPos
+            ? "border-color: var(--accent-emerald); background: var(--accent-emerald-bg);"
+            : "border-color: var(--accent-crimson); background: var(--accent-crimson-bg);";
+        }
+        return `
+          <div class="chrono-slot" style="${borderStyle}">
+            <div>
+              <strong>#${idx + 1}:</strong> ${item.label}
+              ${state.chronoChecked ? `<span class="pill ${isRightPos ? 'pill-emerald' : 'pill-crimson'}" style="margin-left:0.4rem;">${item.year}</span>` : ''}
+            </div>
+            <div class="chrono-actions">
+              <button class="mini-icon-btn" onclick="moveChronoItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+              <button class="mini-icon-btn" onclick="moveChronoItem(${idx}, 1)" ${idx === state.chronoOrder.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="module-header">
+          <div class="module-meta">
+            <span class="pill pill-gold">APWH Historical Thinking Labs</span>
+          </div>
+          <h2 class="module-title">Ideology Compatibility Lab &amp; Timeline Builder</h2>
+          <p class="module-desc">Test your mastery of 18th–19th century political ideologies and Atlantic revolutionary chronology directly from your class notes.</p>
+        </section>
+
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🧪 Lab 1: Ideology Compatibility Mixer</h3>
+              <span class="pill pill-royal">Pick 2 Ideologies</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">
+              Click two ideologies below to see whether they mixed or clashed during the Age of Revolutions:
+            </p>
+            <div class="ideo-btn-group">
+              ${ideoButtons}
+            </div>
+            ${evaluateIdeologyPair(state.selectedIdeologies)}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">⏳ Lab 2: Atlantic Revolutions Chronology</h3>
+              <span class="pill pill-crimson">1789 – 1822</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+              Use the <strong>↑ / ↓</strong> arrows to arrange these 6 major milestones from <strong>earliest (1789)</strong> to <strong>latest (1822)</strong>:
+            </p>
+            ${chronoHtml}
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.85rem; gap:0.5rem;">
+              <button class="btn btn-primary" onclick="checkChronoOrder()">Check Chronological Order</button>
+              ${state.chronoChecked ? `<span style="font-weight:700; color:${allCorrect ? 'var(--accent-emerald)' : 'var(--accent-crimson)'};">
+                ${allCorrect ? '🎉 Perfect 6/6 Chronology!' : 'Keep adjusting the highlighted events!'}
+              </span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       MASTER RENDER & ACTIVE RECALL LISTENER
+       ========================================================================== */
+    function render() {
+      const container = document.getElementById("mainContent");
+      if (state.currentMode === "study") {
+        container.innerHTML = renderStudyView();
+      } else if (state.currentMode === "quiz") {
+        container.innerHTML = renderQuizView();
+      } else {
+        container.innerHTML = renderLabsView();
+      }
+    }
+
+    // Allow clicking individual blurred terms when Active Recall mode is ON
+    document.addEventListener("click", function (e) {
+      if (e.target.classList && e.target.classList.contains("cloze")) {
+        e.target.classList.toggle("revealed");
+      }
+    });
+
+    // Initial render
+    updateMasteryUI();
+    render();
+  </script>
+</body>
+</html>
